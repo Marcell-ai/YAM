@@ -31,27 +31,27 @@
 }
 
 .dark {
-  --bg: #0b1c17;
-  --bg-2: #081511;
-  --surface: #122922;
-  --surface-2: #19352c;
-  --ink: #eef7f3;
-  --ink-soft: #b7d6ca;
-  --ink-muted: #7ea697;
-  --line: #25473c;
-  --primary: #2ee077;
-  --on-primary: #092216;
-  --brass: #e3b556;
-  --brass-ink: #f3d285;
-  --navy: #4faed1;
-  --navy-ink: #8bd6f0;
-  --plum: #5fa387;
-  --plum-ink: #a2d9c2;
-  --sage: #57bd74;
-  --sage-ink: #94e6aa;
-  --rust: #d98d4b;
-  --rust-ink: #f0b682;
-  --live: #2ee077;
+  --bg: #173c22;
+  --bg-2: #12301b;
+  --surface: #204c2d;
+  --surface-2: #285b37;
+  --ink: #f3f7f2;
+  --ink-soft: #c5dac9;
+  --ink-muted: #92b499;
+  --line: #366a45;
+  --primary: #2e8b46;
+  --on-primary: #ffffff;
+  --brass: #c4b862;
+  --brass-ink: #e5de9b;
+  --navy: #3f8f7a;
+  --navy-ink: #98d4c3;
+  --plum: #4d7d59;
+  --plum-ink: #b2d4ba;
+  --sage: #45b859;
+  --sage-ink: #9ce6a8;
+  --rust: #c77b48;
+  --rust-ink: #ebb58f;
+  --live: #45b859;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.6);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 22px 48px -20px rgb(0 0 0 / 0.7);
   color-scheme: dark;
@@ -114,7 +114,7 @@
     background: linear-gradient(160deg, #ddf0f7 0%, #e4f2eb 52%, #efe9d4 100%);
   }
   body::after {
-    background: linear-gradient(160deg, #0d2326 0%, #0b1d17 55%, #161d14 100%);
+    background: linear-gradient(165deg, #1b4628 0%, #173b21 55%, #112d19 100%);
     opacity: 0;
   }
   .dark body::before {
