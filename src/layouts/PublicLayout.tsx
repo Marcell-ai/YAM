@@ -101,11 +101,11 @@ function PublicFooter() {
             <ul className="mt-5 space-y-2.5 text-sm text-[#bdb7b0]">
               <li className="flex gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0" />
-                Kota Kinabalu, Sabah
+                Lot 275, Bangunan Kedai, Taman Pasir Putih, 88200 Putatan, Sabah
               </li>
               <li className="flex gap-2.5">
                 <Mail className="size-4 shrink-0" />
-                sabah@yam.org.my
+                rafihi@hotmail.com
               </li>
             </ul>
           </div>

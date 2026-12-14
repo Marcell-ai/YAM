@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { motion } from 'motion/react'
-import { ArrowDown, ArrowUpRight, ClipboardCheck, LogIn, Quote, ShieldCheck, Truck, UserPlus } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, ChevronDown, ClipboardCheck, LogIn, Mail, MapPin, Phone, ShieldCheck, Truck, UserPlus } from 'lucide-react'
 import { FlipHeadline } from '@/components/signature/FlipHeadline'
 import { ArchDoor } from '@/components/signature/ArchDoor'
 import { ButtonLink } from '@/components/ui/ui'
@@ -8,7 +8,6 @@ import { useLanguage } from '@/app/i18n'
 
 export const IMG = {
   hero: '/yam-sabah-hero.png',
-  story: 'https://images.unsplash.com/photo-1628717341663-0007b0ee2597?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
   boxes: 'https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
 }
 
@@ -22,6 +21,55 @@ const STEPS = [
   { icon: <ShieldCheck className="size-5" />, title: 'Get approved', body: 'An administrator reviews your application and approves it.' },
   { icon: <Truck className="size-5" />, title: 'Get assigned', body: 'Approved, active volunteers are assigned to aid distribution activities.' },
   { icon: <ClipboardCheck className="size-5" />, title: 'Aid on record', body: 'Every activity records its items, quantities and beneficiaries.' },
+]
+
+const YAM_FAQ = [
+  {
+    question: 'What is Yayasan Amal Malaysia?',
+    answers: [
+      'AMAL MALAYSIA is a non-governmental organisation registered with Malaysia’s Registry of Societies (ROS), registration no. PPM-10-014-30052001.',
+      'Its work is guided by kindness and the motto “Serving Humanity, Doing Good for Allah.”',
+    ],
+  },
+  {
+    question: 'What kind of work does YAM do?',
+    answers: [
+      'YAM runs welfare and humanitarian programmes. During disasters in Malaysia or overseas, it can mobilise volunteers and donations.',
+      'For overseas disaster response, YAM works with the International Federation for Relief and Development (IFRD).',
+    ],
+  },
+  {
+    question: 'How can I contribute if I work full time?',
+    answers: [
+      'You can contribute your time, money or goods. Join Relawan Amal to take part in volunteer programmes.',
+      'Programmes include outreach to homeless communities, Misi Ziarah Mahabbah in Sabah and Sarawak, and support for converts and people experiencing poverty.',
+    ],
+  },
+  {
+    question: 'Are there special requirements to become a volunteer?',
+    answers: [
+      'No special qualifications are required. Volunteering is open to people of all backgrounds and religions.',
+    ],
+  },
+  {
+    question: 'What can I gain from volunteering?',
+    answers: [
+      'You can take part in humanitarian activities in Malaysia and abroad, supporting communities facing poverty and hardship.',
+    ],
+  },
+  {
+    question: 'Can I join if I live outside Kuala Lumpur or Selangor?',
+    answers: [
+      'Yes. Join the YAM branch in your state. Sabah residents can join Relawan Amal Sabah; volunteers in other states can contact their local branch.',
+    ],
+  },
+  {
+    question: 'What are YAM Malaysia’s flagship projects?',
+    answers: [
+      'YAM has four high-impact programmes: Human Development Academy (HUDA), Education for Better Future (Edu4BetterFuture), Water for Life (Water4Life), and AmalDoktor.',
+      'These projects support communities with significant needs, particularly in developing countries.',
+    ],
+  },
 ]
 
 export function Landing() {
@@ -56,8 +104,8 @@ export function Landing() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto mb-6 w-full max-w-[540px] self-center lg:mb-12">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border-[6px] border-white/80 bg-[#0b4a33] shadow-lift dark:border-[#2e2b29]">
-              <img src={IMG.hero} alt={t("Yayasan Amal Malaysia Cawangan Sabah committee members and volunteers")} className="size-full object-cover" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-t-[80px] border-[10px] border-b-0 border-white/80 bg-[#0b4a33] shadow-lift dark:border-[#2e2b29]">
+              <img src={IMG.hero} alt={t("Yayasan Amal Malaysia Cawangan Sabah committee members and volunteers")} className="size-full object-contain" />
             </div>
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 }} className="absolute -bottom-5 left-3 flex items-center gap-2 rounded-full border border-white/15 bg-[#1c1a1a] px-4 py-2.5 text-sm font-semibold text-[#f7f5f1] shadow-lift sm:-left-6">
               <span className="size-2 animate-pulse rounded-full bg-live" />
@@ -117,22 +165,102 @@ export function Landing() {
         </ol>
       </section>
 
-      {/* Story */}
+      {/* YAM introduction */}
       <section className="mx-auto max-w-[1240px] px-5 py-16 md:px-8">
-        <div className="grid overflow-hidden rounded-[24px] border border-line/70 bg-surface shadow-soft md:grid-cols-2">
-          <img src={IMG.story} alt={t("Two volunteers in masks and gloves packing paper bags under a canopy")} className="h-72 w-full bg-surface-2 object-cover md:h-full" loading="lazy" />
-          <div className="flex flex-col justify-center p-8 md:p-14">
-            <Quote className="size-9 text-brass" />
-            <blockquote className="mt-5 font-display text-2xl leading-snug font-semibold tracking-tight md:text-[32px]">
-              {t("\"I registered once, and now I'm assigned to the distributions near Penampang that match my skills.\"")}
-            </blockquote>
-            <div className="mt-8 flex items-center gap-3">
-              <span className="h-px w-8 bg-brass" />
+        <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[24px] border border-line/70 bg-surface p-7 shadow-soft sm:p-10">
+            <div className="flex items-center gap-3">
+              <img src="/yam-logo.png" alt="" className="size-12 rounded-full bg-white object-contain p-1" />
+              <p className="text-xs font-semibold tracking-[0.14em] text-ink-muted uppercase">{t('YAM Introduction')}</p>
+            </div>
+            <h2 className="mt-6 text-4xl leading-[1.02] font-bold tracking-[-0.03em] md:text-[52px]">
+              {t('About Yayasan Amal Malaysia')}
+            </h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-ink-soft">
+              {t('A humanitarian NGO registered in Malaysia, serving communities through welfare, disaster relief and volunteer work.')}
+            </p>
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-4 rounded-[14px] bg-surface-2/60 p-4">
               <div>
-                <p className="font-semibold">Alexander Bryan</p>
-                <p className="text-sm text-ink-muted">{t('Volunteer')} · Penampang</p>
+                <p className="text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase">{t('ROS registration')}</p>
+                <p className="mt-1 font-semibold">PPM-10-014-30052001</p>
+              </div>
+              <div className="max-w-sm border-l-2 border-brass pl-4">
+                <p className="text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase">{t('Our motto')}</p>
+                <p className="mt-1 font-display text-lg font-semibold">{t('Serving Humanity, Doing Good for Allah')}</p>
               </div>
             </div>
+          </div>
+
+          <aside className="rounded-[24px] bg-[#e9d99a] p-7 text-[#1c1a1a] shadow-soft sm:p-9">
+            <div className="relative mb-5 size-48 overflow-hidden rounded-[16px] bg-white">
+              <img
+                src="/yam-sabah-chairman.png"
+                alt={t('Portrait of Salman bin Datuk Ismail')}
+                className="absolute top-[-15px] left-[-102px] h-[290px] max-w-none"
+              />
+              <span className="absolute top-3 left-3 rounded-full bg-[#1c5438] px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-[#f4df9b] uppercase shadow-soft">
+                {t('YAM Sabah Branch')}
+              </span>
+            </div>
+            <h3 className="mt-3 font-display text-2xl font-bold">Salman bin Datuk Ismail</h3>
+            <p className="mt-1 text-sm text-[#5b5135]">{t('Sabah Branch Chairman')}</p>
+            <div className="mt-6 space-y-4 text-sm">
+              <div className="flex gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-[#725b17]" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold">{t('Office address')}</p>
+                  <address className="mt-1 not-italic leading-relaxed text-[#423b29]">
+                    Lot 275, Bangunan Kedai, Taman Pasir Putih, 88200 Putatan, Sabah
+                  </address>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <Mail className="mt-0.5 size-4 shrink-0 text-[#725b17]" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold">{t('Email')}</p>
+                  <a className="mt-1 inline-block break-all text-[#423b29] hover:text-[#1c5438]" href="mailto:rafihi@hotmail.com">rafihi@hotmail.com</a>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <Phone className="mt-0.5 size-4 shrink-0 text-[#725b17]" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold">{t('Office phone')}</p>
+                  <a className="mt-1 inline-block text-[#423b29] hover:text-[#1c5438]" href="tel:+60389280660">+603-89280660</a>
+                  <p className="mt-2 font-semibold">{t('WhatsApp only')}</p>
+                  <a className="mt-1 inline-block text-[#423b29] hover:text-[#1c5438]" href="https://wa.me/601161989358">+6011-6198 9358</a>
+                </div>
+              </div>
+            </div>
+            <div className="mt-6 border-t border-black/10 pt-5">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#5b5135] uppercase">{t('Bank accounts')}</p>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="rounded-[12px] bg-black/5 p-3">
+                  <p className="text-xs text-[#5b5135]">Bank Islam</p>
+                  <p className="mt-1 break-all text-sm font-semibold tabular-nums">10016010054313</p>
+                </div>
+                <div className="rounded-[12px] bg-black/5 p-3">
+                  <p className="text-xs text-[#5b5135]">Maybank</p>
+                  <p className="mt-1 break-all text-sm font-semibold tabular-nums">560214058559</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div className="mt-12">
+          <h3 className="mb-5 text-2xl font-bold md:text-3xl">{t('Frequently asked questions')}</h3>
+          <div className="grid items-start gap-3 lg:grid-cols-2">
+            {YAM_FAQ.map((item, index) => (
+              <details key={item.question} open={index === 0} className="group rounded-[16px] border border-line/70 bg-surface px-5 py-4 shadow-soft">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
+                  {t(item.question)}
+                  <ChevronDown className="size-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="mt-3 space-y-3 border-t border-line pt-3 text-sm leading-relaxed text-ink-soft">
+                  {item.answers.map((answer) => <p key={answer}>{t(answer)}</p>)}
+                </div>
+              </details>
+            ))}
           </div>
         </div>
       </section>
