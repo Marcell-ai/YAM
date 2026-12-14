@@ -7,7 +7,7 @@ import { ButtonLink } from '@/components/ui/ui'
 import { useLanguage } from '@/app/i18n'
 
 export const IMG = {
-  hero: 'https://images.unsplash.com/photo-1593113616828-6f22bca04804?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
+  hero: '/yam-sabah-hero.png',
   story: 'https://images.unsplash.com/photo-1628717341663-0007b0ee2597?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
   boxes: 'https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200',
 }
@@ -55,12 +55,11 @@ export function Landing() {
             </motion.div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-[480px] self-end">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border-[10px] border-b-0 border-white/80 bg-surface-2 shadow-lift dark:border-[#2e2b29]">
-              <img src={IMG.hero} alt={t("Volunteers in blue shirts packing food into bags")} className="size-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto mb-6 w-full max-w-[540px] self-center lg:mb-12">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border-[6px] border-white/80 bg-[#0b4a33] shadow-lift dark:border-[#2e2b29]">
+              <img src={IMG.hero} alt={t("Yayasan Amal Malaysia Cawangan Sabah committee members and volunteers")} className="size-full object-cover" />
             </div>
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 }} className="absolute bottom-10 -left-4 flex items-center gap-2 rounded-full border border-white/15 bg-[#1c1a1a] px-4 py-2.5 text-sm font-semibold text-[#f7f5f1] shadow-lift sm:-left-10">
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 }} className="absolute -bottom-5 left-3 flex items-center gap-2 rounded-full border border-white/15 bg-[#1c1a1a] px-4 py-2.5 text-sm font-semibold text-[#f7f5f1] shadow-lift sm:-left-6">
               <span className="size-2 animate-pulse rounded-full bg-live" />
               {t('Volunteer registration open')}
             </motion.div>
