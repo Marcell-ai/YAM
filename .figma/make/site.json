@@ -1,0 +1,10 @@
+{
+  "description": "Coordinates YAM Sabah volunteers, aid inventory, beneficiaries, and distributions to help administrators deliver humanitarian support efficiently.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
