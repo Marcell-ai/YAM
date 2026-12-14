@@ -12,7 +12,7 @@ export function Logo({ to = '/', compact }: { to?: string; compact?: boolean }) 
       {!compact && (
         <span className="leading-none">
           <span className="block font-display text-[17px] font-bold tracking-tight">YAM Sabah</span>
-          <span className="mt-0.5 block text-[10.5px] font-medium tracking-wide text-ink-muted">Yayasan Amal Malaysia</span>
+          <span className="mt-0.5 hidden text-[10.5px] font-medium tracking-wide text-ink-muted min-[480px]:block">Yayasan Amal Malaysia</span>
         </span>
       )}
     </Link>

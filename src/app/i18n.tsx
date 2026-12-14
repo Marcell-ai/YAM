@@ -322,6 +322,7 @@ const bm: Record<string, string> = {
   "Scroll to explore": "Tatal untuk meneroka",
   "Help begins behind these doors": "Bantuan bermula di sebalik pintu ini",
   "Hover or tab to a door to open it.": "Halakan atau tekan Tab pada pintu untuk membukanya.",
+  "Tap a door to open it.": "Ketik pintu untuk membukanya.",
   "Become a volunteer": "Jadilah sukarelawan",
   "Tell us your skills and when you're free.": "Kongsikan kemahiran dan masa kelapangan anda.",
   "Staff only": "Untuk kakitangan sahaja",

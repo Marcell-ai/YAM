@@ -37,8 +37,8 @@ export function PublicLayout({ children }: { children?: React.ReactNode }) {
         {t('Skip to content')}
       </a>
       <PullCordToggle />
-      <header className={cn('no-print sticky top-0 z-40 transition-all duration-300', scrolled ? 'bg-bg/85 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.35)] backdrop-blur-md' : 'bg-transparent')}>
-        <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-6 px-5 md:px-8">
+      <header className={cn('no-print sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-300', scrolled ? 'bg-bg/85 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.35)] backdrop-blur-md' : 'bg-transparent')}>
+        <div className="mx-auto flex h-[64px] max-w-[1240px] items-center gap-2.5 px-4 sm:h-[68px] sm:gap-5 sm:px-5 md:px-8">
           <Logo />
           <nav aria-label={t('Main')} className="hidden flex-1 items-center gap-0.5 lg:flex">
             {NAV.map((n) => (
@@ -52,7 +52,7 @@ export function PublicLayout({ children }: { children?: React.ReactNode }) {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-3 md:mr-14">
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 md:mr-14">
             <LanguageToggle />
             <div className="hidden min-[1600px]:block">
               <LocalTime />
@@ -97,7 +97,7 @@ function PublicFooter() {
         <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <p className="font-display text-2xl font-bold">YAM Sabah</p>
-            <p className="mt-1 text-sm text-[#8a8580]">{t('Yayasan Amal Malaysia Cawangan Sabah')}</p>
+            <p className="mt-1 text-sm text-[#B8B0AA]">{t('Yayasan Amal Malaysia Cawangan Sabah')}</p>
             <ul className="mt-5 space-y-2.5 text-sm text-[#bdb7b0]">
               <li className="flex gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0" />
@@ -112,9 +112,9 @@ function PublicFooter() {
           <FooterCol title="Volunteers" links={[['Register as volunteer', '/volunteer-signup'], ['Volunteer sign in', '/login']]} />
           <FooterCol title="Staff" links={[['Administrator sign in', '/login?as=admin']]} />
         </div>
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-[#8a8580] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[13px] text-[#B8B0AA] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Yayasan Amal Malaysia Cawangan Sabah. KP14102 prototype with demo data.</p>
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="inline-flex items-center gap-1 hover:text-[#eeeae4]">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-[#B8B0AA] hover:text-[#eeeae4]">
             {t('Back to top')} <ArrowUp className="size-3.5" />
           </button>
         </div>
@@ -127,11 +127,11 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
   const { t } = useLanguage()
   return (
     <div>
-      <p className="text-xs font-semibold tracking-[0.14em] text-[#8a8580] uppercase">{t(title)}</p>
-      <ul className="mt-4 space-y-2.5">
+      <p className="text-xs font-semibold tracking-[0.14em] text-[#B8B0AA] uppercase">{t(title)}</p>
+      <ul className="mt-3 space-y-1">
         {links.map(([l, to]) => (
           <li key={l}>
-            <Link to={to} className="text-[15px] font-medium text-[#d8d3cc] hover:text-white">
+            <Link to={to} className="inline-flex min-h-[44px] items-center py-2 text-[15px] font-medium text-[#d8d3cc] hover:text-white">
               {t(l)}
             </Link>
           </li>

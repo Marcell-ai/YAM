@@ -159,6 +159,18 @@
   font-family: var(--font-display);
 }
 
+.door-hint-touch {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .door-hint-hover {
+    display: none;
+  }
+  .door-hint-touch {
+    display: inline;
+  }
+}
+
 @utility grooves {
   background-image: repeating-linear-gradient(
     90deg,

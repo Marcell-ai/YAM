@@ -30,22 +30,22 @@ export function Landing() {
     <>
       {/* Hero */}
       <section className="relative mx-auto max-w-[1240px] px-5 md:px-8">
-        <div className="grid items-end gap-10 pt-8 lg:min-h-[calc(100vh-68px-56px)] lg:grid-cols-[1.08fr_1fr] lg:pt-4">
-          <motion.div initial="hidden" animate="show" className="pb-6 lg:pb-20">
-            <motion.p variants={rise} custom={0} className="mb-6 flex items-center gap-2 text-[13px] font-medium text-ink-soft">
+        <div className="grid items-end gap-5 pt-4 lg:min-h-[calc(100vh-68px-56px)] lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pt-4">
+          <motion.div initial="hidden" animate="show" className="pb-1 lg:pb-20">
+            <motion.p variants={rise} custom={0} className="mb-4 flex items-center gap-2 text-[13px] font-medium text-ink-soft sm:mb-6">
               <span className="size-1.5 rounded-full bg-ink-muted" /> {t('Yayasan Amal Malaysia · Cawangan Sabah')}
             </motion.p>
-            <motion.h1 variants={rise} custom={1} className="text-[46px] leading-[0.98] font-bold tracking-[-0.035em] sm:text-[68px]">
+            <motion.h1 variants={rise} custom={1} className="text-[clamp(2rem,8.2vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
               {t('Volunteers and aid,')}
               <span className="block text-ink-muted">{t('in one place for')}</span>
             </motion.h1>
-            <motion.div variants={rise} custom={2} className="mt-7">
+            <motion.div variants={rise} custom={2} className="mt-5 sm:mt-7">
               <FlipHeadline words={['Volunteers', 'Food packs', 'Clothing', 'Medical aid', 'Sabah'].map(t)} />
             </motion.div>
-            <motion.p variants={rise} custom={3} className="mt-9 max-w-[470px] text-[17px] leading-relaxed text-ink-soft">
+            <motion.p variants={rise} custom={3} className="mt-5 max-w-[470px] text-[16px] leading-relaxed text-ink-soft sm:mt-9 sm:text-[17px]">
               {t('Register as a volunteer, and help YAM Sabah plan and record every aid distribution, from the items handed out to the families who receive them.')}
             </motion.p>
-            <motion.div variants={rise} custom={4} className="mt-7 flex flex-wrap gap-3">
+            <motion.div variants={rise} custom={4} className="mt-5 flex flex-wrap gap-3 sm:mt-7">
               <ButtonLink to="/volunteer-signup" size="lg" arrow>
                 {t('Register as volunteer')}
               </ButtonLink>
@@ -82,8 +82,11 @@ export function Landing() {
           <motion.h2 initial="hidden" whileInView="show" viewport={{ once: true }} variants={rise} className="text-center text-[40px] leading-[1.02] font-bold tracking-[-0.03em] md:text-[64px]">
             {t('Help begins behind these doors')}
           </motion.h2>
-          <p className="mx-auto mt-4 max-w-lg text-center text-ink-soft">{t('Hover or tab to a door to open it.')}</p>
-          <div className="mx-auto mt-16 grid max-w-[820px] grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-3 md:gap-x-12">
+          <p className="mx-auto mt-4 max-w-lg text-center text-ink-soft">
+            <span className="door-hint-hover">{t('Hover or tab to a door to open it.')}</span>
+            <span className="door-hint-touch">{t('Tap a door to open it.')}</span>
+          </p>
+          <div className="mx-auto mt-12 grid max-w-[260px] grid-cols-1 gap-x-8 gap-y-14 sm:max-w-[280px] md:mt-16 md:max-w-[820px] md:grid-cols-3 md:gap-x-12">
             <ArchDoor to="/volunteer-signup" color="sage" plaque={t('Register')} title={t('Become a volunteer')} body={t("Tell us your skills and when you're free.")} cta={t('Register')} icon={<UserPlus className="size-5" />} />
             <ArchDoor to="/login" color="navy" plaque={t('Volunteers')} title={t('Volunteer sign in')} body={t('Update your profile and see your assignments.')} cta={t('Sign in')} icon={<LogIn className="size-5" />} />
             <ArchDoor to="/login?as=admin" color="plum" plaque={t('Staff only')} title={t('Administrator')} body={t('Approve volunteers and manage aid distribution.')} cta={t('Sign in')} icon={<ShieldCheck className="size-5" />} />

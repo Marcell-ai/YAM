@@ -7,7 +7,7 @@ import { cn } from '@/lib/format'
 export type DoorColor = 'navy' | 'plum' | 'sage' | 'rust'
 const DOOR: Record<DoorColor, string> = {
   navy: 'linear-gradient(180deg, #3a4964 0%, #2e3a50 100%)',
-  plum: 'linear-gradient(180deg, #5c4b52 0%, #483a40 100%)',
+  plum: 'linear-gradient(180deg, #745d67 0%, #5c4851 100%)',
   sage: 'linear-gradient(180deg, #869480 0%, #6f7d69 100%)',
   rust: 'linear-gradient(180deg, #b85d33 0%, #9a4a26 100%)',
 }
@@ -23,6 +23,12 @@ export function ArchDoor({ to, color, plaque, title, body, cta, icon }: { to: st
       onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
+      onClick={(e) => {
+        if (!open) {
+          e.preventDefault()
+          setOpen(true)
+        }
+      }}
       aria-label={`${title}. ${body}`}
       className="group relative block aspect-[5/8] w-full rounded-t-full [perspective:1400px] focus-visible:rounded-t-full"
     >
@@ -43,7 +49,12 @@ export function ArchDoor({ to, color, plaque, title, body, cta, icon }: { to: st
 
       {/* The door itself */}
       <motion.div
-        className="absolute inset-0 overflow-hidden rounded-t-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.25)]"
+        className={cn(
+          'absolute inset-0 overflow-hidden rounded-t-full',
+          color === 'plum'
+            ? 'shadow-[inset_0_0_0_1px_rgb(201_165_92/0.42)]'
+            : 'shadow-[inset_0_0_0_1px_rgb(0_0_0/0.25)]',
+        )}
         style={{ background: DOOR[color], transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
         animate={reduce ? { opacity: open ? 0 : 1 } : { rotateY: open ? -78 : 0 }}
         transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 70, damping: 14, mass: 0.9 }}
