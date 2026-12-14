@@ -5,7 +5,7 @@ import {
   useReducedMotion,
   useTransform,
 } from 'motion/react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTheme } from '@/app/providers'
 
 type PullPhase = 'idle' | 'pulling' | 'rebound'
@@ -14,8 +14,24 @@ type PullPhase = 'idle' | 'pulling' | 'rebound'
 export function PullCordToggle() {
   const { theme, toggle } = useTheme()
   const reduce = useReducedMotion()
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : true,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const update = () => setIsDesktop(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+  const baseLength = isDesktop ? 230 : 78
   const pullDistance = useMotionValue(0)
-  const ropeHeight = useTransform(pullDistance, (distance) => 230 + distance)
+  const ropeHeight = useTransform(
+    pullDistance,
+    (distance) => baseLength + distance,
+  )
   const [phase, setPhase] = useState<PullPhase>('idle')
   const busy = useRef(false)
   const hovering = useRef(false)
@@ -47,11 +63,17 @@ export function PullCordToggle() {
         }
         const animations = [
           ropeRef.current?.animate(
-            [{ height: `${230 + from}px` }, { height: `${230 + to}px` }],
+            [
+              { height: `${baseLength + from}px` },
+              { height: `${baseLength + to}px` },
+            ],
             options,
           ),
           knobRef.current?.animate(
-            [{ top: `${230 + from}px` }, { top: `${230 + to}px` }],
+            [
+              { top: `${baseLength + from}px` },
+              { top: `${baseLength + to}px` },
+            ],
             options,
           ),
         ].filter((animation): animation is Animation => !!animation)
@@ -151,13 +173,19 @@ export function PullCordToggle() {
 
   return (
     <div
-      className="no-print pointer-events-none fixed top-0 z-[45] hidden md:block"
-      style={{ right: 'max(14px, calc((100vw - 1240px) / 2 - 48px))' }}
+      className="no-print pointer-events-none fixed top-0 z-[45]"
+      style={{
+        right: isDesktop
+          ? 'max(14px, calc((100vw - 1240px) / 2 - 48px))'
+          : 'calc(12px + env(safe-area-inset-right))',
+        touchAction: 'none',
+        userSelect: 'none',
+      }}
     >
       <motion.div
         animate={reduce ? { rotate: 0 } : sway}
         transition={reduce ? { duration: 0 } : swayTransition}
-        className="relative h-[300px] w-8"
+        className={isDesktop ? 'relative h-[300px] w-8' : 'relative h-[156px] w-8'}
         style={{ transformOrigin: 'top center' }}
       >
         <motion.div
@@ -173,8 +201,13 @@ export function PullCordToggle() {
         />
         <motion.div
           ref={knobRef}
-          className="pointer-events-auto absolute top-[230px] left-1/2 flex -translate-x-1/2 cursor-grab flex-col items-center active:cursor-grabbing"
-          style={{ y: pullDistance, touchAction: 'none' }}
+          className="pointer-events-auto absolute left-1/2 flex -translate-x-1/2 cursor-grab flex-col items-center active:cursor-grabbing"
+          style={{
+            top: baseLength,
+            y: pullDistance,
+            touchAction: 'none',
+            userSelect: 'none',
+          }}
         >
           <span
             aria-hidden="true"
@@ -183,7 +216,8 @@ export function PullCordToggle() {
           <motion.button
             type="button"
             onPointerDown={(event) => {
-              if (reduce || event.button !== 0) return
+              if (reduce || (event.pointerType === 'mouse' && event.button !== 0))
+                return
               pointerStart.current = {
                 pointerId: event.pointerId,
                 y: event.clientY,
@@ -259,6 +293,8 @@ export function PullCordToggle() {
             style={{
               background:
                 'radial-gradient(circle at 35% 30%, #b0784a 0%, #7a4724 45%, #4a2812 100%)',
+              touchAction: 'none',
+              userSelect: 'none',
             }}
           >
             <span className="sr-only">Toggle theme</span>

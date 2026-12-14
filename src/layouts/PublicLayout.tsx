@@ -52,7 +52,7 @@ export function PublicLayout({ children }: { children?: React.ReactNode }) {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 md:mr-14">
+          <div className="mr-9 ml-auto flex shrink-0 items-center gap-2 sm:mr-10 sm:gap-3 md:mr-14">
             <LanguageToggle />
             <div className="hidden min-[1600px]:block">
               <LocalTime />
