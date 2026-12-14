@@ -148,7 +148,7 @@ export function VolunteerSignup() {
           <img
             src={IMG.boxes}
             alt="Volunteers standing in front of stacked cardboard boxes"
-            className="hidden h-64 w-full rounded-t-full bg-surface-2 object-cover grayscale lg:block"
+            className="hidden h-64 w-full rounded-t-full bg-surface-2 object-cover lg:block"
           />
         }
       />

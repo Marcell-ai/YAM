@@ -57,7 +57,7 @@ export function Landing() {
 
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-[480px] self-end">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border-[10px] border-b-0 border-white/80 bg-surface-2 shadow-lift dark:border-[#2e2b29]">
-              <img src={IMG.hero} alt={t("Volunteers in blue shirts packing food into bags")} className="size-full object-cover grayscale contrast-[1.05]" />
+              <img src={IMG.hero} alt={t("Volunteers in blue shirts packing food into bags")} className="size-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
             </div>
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 }} className="absolute bottom-10 -left-4 flex items-center gap-2 rounded-full border border-white/15 bg-[#1c1a1a] px-4 py-2.5 text-sm font-semibold text-[#f7f5f1] shadow-lift sm:-left-10">
@@ -118,7 +118,7 @@ export function Landing() {
       {/* Story */}
       <section className="mx-auto max-w-[1240px] px-5 py-16 md:px-8">
         <div className="grid overflow-hidden rounded-[24px] border border-line/70 bg-surface shadow-soft md:grid-cols-2">
-          <img src={IMG.story} alt={t("Two volunteers in masks and gloves packing paper bags under a canopy")} className="h-72 w-full bg-surface-2 object-cover grayscale md:h-full" loading="lazy" />
+          <img src={IMG.story} alt={t("Two volunteers in masks and gloves packing paper bags under a canopy")} className="h-72 w-full bg-surface-2 object-cover md:h-full" loading="lazy" />
           <div className="flex flex-col justify-center p-8 md:p-14">
             <Quote className="size-9 text-brass" />
             <blockquote className="mt-5 font-display text-2xl leading-snug font-semibold tracking-tight md:text-[32px]">
