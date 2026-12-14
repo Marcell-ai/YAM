@@ -3,7 +3,6 @@ import { motion } from 'motion/react'
 import { ArrowDown, ArrowUpRight, ClipboardCheck, LogIn, Quote, ShieldCheck, Truck, UserPlus } from 'lucide-react'
 import { FlipHeadline } from '@/components/signature/FlipHeadline'
 import { ArchDoor } from '@/components/signature/ArchDoor'
-import { PondRipple } from '@/components/signature/PondRipple'
 import { ButtonLink } from '@/components/ui/ui'
 import { useLanguage } from '@/app/i18n'
 
@@ -29,7 +28,6 @@ export function Landing() {
   const { t } = useLanguage()
   return (
     <>
-      <PondRipple />
       {/* Hero */}
       <section className="relative mx-auto max-w-[1240px] px-5 md:px-8">
         <div className="grid items-end gap-10 pt-8 lg:min-h-[calc(100vh-68px-56px)] lg:grid-cols-[1.08fr_1fr] lg:pt-4">
